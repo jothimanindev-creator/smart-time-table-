@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Portal | Smart Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-portal-bg">
+  <header class="site-header">
+    <h1>Faculty Portal</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#" id="facultyLogoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>Timetable</h3>
+      <p class="subtext">Approved timetable (or draft if not yet approved in admin Step 3).</p>
+      <div class="table-wrap" id="facultyTableWrap">
+        <p class="subtext">Loading approved timetable...</p>
+      </div>
+      <p class="message" id="facultyTableMessage"></p>
+    </section>
+
+    <section class="card">
+      <h3>Request Changes</h3>
+      <form id="facultyRequestForm" class="form-grid" novalidate>
+        <label for="facultyName">Faculty Name</label>
+        <input id="facultyName" type="text" placeholder="Enter your name" required>
+
+        <label for="requestText">Request</label>
+        <textarea id="requestText" rows="4" placeholder="Need period 3 free on Tuesday..." required></textarea>
+
+        <button type="submit" class="btn">Submit Request</button>
+      </form>
+      <p class="message" id="facultyRequestMessage"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("facultyLogoutBtn")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("schedulerAuth");
+      localStorage.removeItem("schedulerRole");
+      localStorage.removeItem("schedulerUsername");
+      window.location.href = "faculty-login.html";
+    });
+    const n = localStorage.getItem("schedulerUsername");
+    const el = document.getElementById("facultyName");
+    if (el && n) el.value = n;
+  </script>
+</body>
+</html>

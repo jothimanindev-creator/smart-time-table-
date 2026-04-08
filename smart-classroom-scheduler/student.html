@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | Smart Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-portal-bg">
+  <header class="site-header">
+    <h1>Student Portal</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#" id="studentLogoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>Timetable</h3>
+      <p class="subtext">Official timetable appears after admin approves in <strong>Step 3</strong>.</p>
+      <div class="table-wrap" id="studentTableWrap">
+        <p class="subtext">Loading approved timetable...</p>
+      </div>
+      <p class="message" id="studentTableMessage"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("studentLogoutBtn")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("schedulerAuth");
+      localStorage.removeItem("schedulerRole");
+      localStorage.removeItem("schedulerUsername");
+      window.location.href = "student-login.html";
+    });
+  </script>
+</body>
+</html>

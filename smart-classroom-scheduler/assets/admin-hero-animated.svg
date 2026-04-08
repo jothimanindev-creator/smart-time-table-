@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none">
+  <defs>
+    <linearGradient id="admG" x1="0" y1="0" x2="100%" y2="0">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="200" rx="16" fill="url(#admG)" fill-opacity="0.35"/>
+  <!-- Shield / admin badge -->
+  <path class="admin-shield" fill="#ffffff" fill-opacity="0.9" d="M120 40h80l10 100-50 28-50-28 10-100z"/>
+  <path fill="#4338ca" d="M140 70h40v50h-40z" opacity="0.6"/>
+  <circle class="admin-pulse" cx="160" cy="95" r="12" fill="#fbbf24"/>
+  <!-- Small gears -->
+  <g class="gear-spin" transform="translate(280 100)">
+    <circle r="28" fill="#e0e7ff" fill-opacity="0.5"/>
+    <path fill="#6366f1" d="M0-32v12h-8v16h8v12h16v-12h8V-20h-8v-12H0z" transform="scale(0.35)"/>
+  </g>
+  <g class="gear-spin-rev" transform="translate(360 100)">
+    <circle r="22" fill="#c7d2fe" fill-opacity="0.6"/>
+    <path fill="#4f46e5" d="M0-28v10h-6v12h6v10h12v-10h6V-18h-6v-10H0z" transform="scale(0.3)"/>
+  </g>
+</svg>

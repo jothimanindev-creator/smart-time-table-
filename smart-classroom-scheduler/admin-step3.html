@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Step 3 — Generate & Approve | Smart Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-admin-dash">
+  <header class="site-header">
+    <h1>Admin — Step 3 of 3</h1>
+    <nav class="admin-flow-nav">
+      <a href="index.html">Home</a>
+      <a href="admin-step1.html">1. Accounts</a>
+      <a href="admin-step2.html">2. Timetable data</a>
+      <a href="admin-step3.html" class="active">3. Generate &amp; approve</a>
+      <a href="#" id="adminLogoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Your input (from step 2)</h2>
+      <div id="draftSummary" class="draft-summary subtext">Loading…</div>
+      <p class="subtext"><a href="admin-step2.html">Edit timetable data</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Generate timetables (Genetic Algorithm)</h2>
+      <p class="subtext">Creates 3 options. Pick one and approve so faculty and students can see it.</p>
+
+      <form id="schedulerForm" class="form-grid" novalidate>
+        <button class="btn full-btn" type="submit" id="generateBtn">Generate options</button>
+      </form>
+
+      <p id="generatorMessage" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h3>Generated options</h3>
+      <div id="optionsContainer" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h3>Selected timetable</h3>
+      <div class="table-wrap" id="tableWrap">
+        <p class="subtext">Generate options, then preview here.</p>
+      </div>
+      <button class="btn" id="approveBtn" type="button" disabled>Approve selected timetable</button>
+      <p id="approveMessage" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h3>Faculty change requests</h3>
+      <p class="subtext">Requests from faculty portal appear here. Click <strong>Handle</strong> on pending requests to edit the approved timetable and complete the request.</p>
+      <button class="btn" id="refreshRequestsBtn" type="button">Refresh requests</button>
+      <div class="table-wrap" id="requestsWrap">
+        <p class="subtext">No data loaded yet.</p>
+      </div>
+      <p id="requestsMessage" class="message"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

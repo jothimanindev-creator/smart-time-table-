@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Smart Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-admin-login">
+  <header class="site-header">
+    <h1>Admin login</h1>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <div class="admin-login-hero">
+    <img src="assets/admin-hero-animated.svg" alt="" class="admin-hero-svg" width="800" height="200">
+  </div>
+
+  <main class="center-wrap center-wrap--narrow">
+    <section class="card login-card login-card--glass">
+      <h2>Sign in</h2>
+      <p class="subtext">After login → Step 1: create faculty &amp; student accounts.</p>
+
+      <form id="adminLoginForm" novalidate>
+        <input type="hidden" id="role" value="admin">
+        <label for="username">Admin username</label>
+        <input id="username" name="username" type="text" placeholder="Admin username" required>
+        <small class="error" id="userError"></small>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" required>
+        <small class="error" id="passError"></small>
+
+        <button class="btn full-btn" type="submit">Login &amp; continue</button>
+      </form>
+
+      <p class="message" id="loginMessage"></p>
+      <hr class="sep">
+      <h3>First time setup</h3>
+      <p class="subtext">If no admin exists yet, create one here.</p>
+      <form id="setupAdminForm" novalidate>
+        <label for="setupAdminUsername">Admin username</label>
+        <input id="setupAdminUsername" type="text" placeholder="Choose admin name">
+        <label for="setupAdminPassword">Password</label>
+        <input id="setupAdminPassword" type="password" placeholder="min 6 characters">
+        <button class="btn full-btn" type="submit">Create admin account</button>
+      </form>
+      <p class="message" id="setupAdminMessage"></p>
+
+      <hr class="sep">
+      <h3>Forgot admin?</h3>
+      <p class="subtext">Recovery key: <strong>SMART-RESET-2026</strong></p>
+      <form id="recreateAdminForm" novalidate>
+        <label for="recoveryKey">Recovery key</label>
+        <input id="recoveryKey" type="text" placeholder="SMART-RESET-2026">
+        <label for="recreateAdminUsername">New admin username</label>
+        <input id="recreateAdminUsername" type="text" placeholder="new username">
+        <label for="recreateAdminPassword">New password</label>
+        <input id="recreateAdminPassword" type="password" placeholder="min 6 characters">
+        <button class="btn full-btn" type="submit">Recreate admin</button>
+      </form>
+      <p class="message" id="recreateAdminMessage"></p>
+      <p class="small-link"><a href="index.html">Back to home</a></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

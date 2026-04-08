@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Login | Smart Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-faculty-login">
+  <header class="site-header">
+    <h1>Faculty login</h1>
+    <nav><a href="index.html">Home</a></nav>
+  </header>
+  <main class="center-wrap">
+    <section class="card login-card login-card--glass">
+      <h2>Welcome</h2>
+      <p class="subtext">Use the username and password your admin created.</p>
+
+      <form id="facultyLoginForm" novalidate>
+        <input type="hidden" id="role" value="faculty">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Faculty username" required>
+        <small class="error" id="userError"></small>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" required>
+        <small class="error" id="passError"></small>
+
+        <button class="btn full-btn" type="submit">Login</button>
+      </form>
+
+      <p class="message" id="loginMessage"></p>
+      <p class="small-link"><a href="index.html">Back to home</a></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

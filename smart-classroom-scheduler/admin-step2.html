@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Step 2 — Timetable Data | Smart Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-admin-dash">
+  <header class="site-header">
+    <h1>Admin — Step 2 of 3</h1>
+    <nav class="admin-flow-nav">
+      <a href="index.html">Home</a>
+      <a href="admin-step1.html">1. Accounts</a>
+      <a href="admin-step2.html" class="active">2. Timetable data</a>
+      <a href="admin-step3.html">3. Generate &amp; approve</a>
+      <a href="#" id="adminLogoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Timetable input data</h2>
+      <p class="subtext">Week includes <strong>Monday–Saturday</strong>. Set when each period runs (used in the grid).</p>
+
+      <form id="timetableDataForm" class="form-grid" novalidate>
+        <label for="classrooms">Classrooms (comma separated)</label>
+        <input id="classrooms" type="text" placeholder="CR101, CR102, LAB1" value="CR101, CR102, LAB1" required>
+
+        <label for="batches">Batches (comma separated)</label>
+        <input id="batches" type="text" placeholder="CSE-UG-S1, ECE-UG-S1" value="CSE-UG-S1, ECE-UG-S1" required>
+
+        <label for="subjects">Subjects (name:periods per week, comma separated)</label>
+        <input id="subjects" type="text" placeholder="Math:4, Physics:3, Programming:4" value="Math:4, Physics:3, Programming:4" required>
+
+        <label for="faculties">Faculties (name-subject, comma separated)</label>
+        <input id="faculties" type="text" placeholder="Dr.Rao-Math, Dr.Meera-Physics" value="Dr.Rao-Math, Dr.Meera-Physics, Mr.Arjun-Programming" required>
+
+        <label for="maxClassesPerDay">Max classes per day</label>
+        <input id="maxClassesPerDay" type="number" min="1" max="10" value="5" required>
+
+        <label for="periodsPerDay">Periods per day</label>
+        <input id="periodsPerDay" type="number" min="1" max="10" value="6" required>
+
+        <h4 class="wizard-panel-title">Period timings (day start + length)</h4>
+        <label for="periodStartTime">First period starts at</label>
+        <input id="periodStartTime" type="time" value="09:00" required>
+
+        <label for="periodDurationMinutes">Each period length (minutes)</label>
+        <input id="periodDurationMinutes" type="number" min="15" max="120" value="50" required>
+
+        <h4 class="wizard-panel-title">Break settings</h4>
+        <label for="intervalBreakCount">Interval breaks per day</label>
+        <select id="intervalBreakCount">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+
+        <div id="intervalBreaksWrap" class="form-grid"></div>
+
+        <label for="lunchBreakEnabled">Enable lunch break</label>
+        <select id="lunchBreakEnabled">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+
+        <label for="lunchBreakStart">Lunch break start</label>
+        <input id="lunchBreakStart" type="time" value="13:00">
+
+        <label for="lunchBreakEnd">Lunch break end</label>
+        <input id="lunchBreakEnd" type="time" value="14:00">
+
+        <p class="subtext hint-inline">Example: 09:00 + 50 min → Period 1 = 09:00–09:50, Period 2 = 09:50–10:40, …</p>
+
+        <div class="wizard-actions">
+          <a class="btn btn-secondary" href="admin-step1.html">← Back</a>
+          <button class="btn" type="submit">Next: Generate timetable →</button>
+        </div>
+      </form>
+      <p id="timetableDataMessage" class="message"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

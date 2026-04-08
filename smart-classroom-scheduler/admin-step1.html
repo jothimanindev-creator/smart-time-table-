@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Step 1 — Accounts | Smart Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-admin-dash">
+  <header class="site-header">
+    <h1>Admin — Step 1 of 3</h1>
+    <nav class="admin-flow-nav">
+      <a href="index.html">Home</a>
+      <a href="admin-step1.html" class="active">1. Accounts</a>
+      <a href="admin-step2.html">2. Timetable data</a>
+      <a href="admin-step3.html">3. Generate &amp; approve</a>
+      <a href="#" id="adminLogoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Create faculty &amp; student logins</h2>
+      <p class="subtext">After logging in on the Admin login page, you can directly create accounts here.</p>
+    </section>
+
+    <section class="card wizard-card">
+      <div id="bulkCreatePanel" class="hidden">
+        <form id="createUserForm" class="form-grid" novalidate>
+          <label for="newRole">Role</label>
+          <select id="newRole" required>
+            <option value="faculty">Faculty</option>
+            <option value="student">Student</option>
+          </select>
+
+          <div id="roleFacultyFields" class="hidden">
+            <label for="newFacultyName">Faculty name</label>
+            <input id="newFacultyName" type="text" placeholder="e.g. Dr. Rao" autocomplete="name">
+
+            <label for="newFacultySubjects">Subjects (comma separated)</label>
+            <input id="newFacultySubjects" type="text" placeholder="e.g. Math, Physics" autocomplete="off">
+          </div>
+
+          <div id="roleStudentFields" class="hidden">
+            <label for="newStudentBatch">Batch</label>
+            <input id="newStudentBatch" type="text" placeholder="e.g. CSE-UG-S1" autocomplete="off">
+          </div>
+
+          <label for="newUsername">New username</label>
+          <input id="newUsername" type="text" placeholder="e.g. faculty_cse_1" required>
+
+          <label for="newPassword">New password</label>
+          <input id="newPassword" type="password" placeholder="min 6 characters" required>
+
+          <button class="btn full-btn" type="submit">Create account</button>
+        </form>
+      </div>
+      <p id="createUserMessage" class="message"></p>
+    </section>
+
+    <section class="card admin-next-card">
+      <p class="subtext">When accounts are ready, continue to timetable data.</p>
+      <a class="btn" href="admin-step2.html">Next: Timetable data →</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
